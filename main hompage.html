@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exquisite Tatu Nation (ETN) — Departments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sancreek&display=swap" rel="stylesheet">
+
+  <style>
+ :root {
+  --bg: #0a0000;
+  --accent: #e50914;
+  --accent-light: #ff4a57;
+  --muted: #bbb;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* --- CLOSED ON SUNDAY BANNER --- */
+.sunday-banner {
+  font-family: 'Sancreek', cursive;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--accent-light);
+  background: linear-gradient(90deg, #e50914, #ff4a57, #e50914);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 12px rgba(229, 9, 20, 0.4);
+  letter-spacing: 2px;
+  position: relative;
+  animation: fadeBanner 6s ease-in-out infinite;
+  margin-top: 10px;
+}
+
+/* Animate fade in/out */
+@keyframes fadeBanner {
+  0%, 100% { opacity: 0; transform: translateY(-10px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- NAVBAR --- */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 6%;
+  background: rgba(10, 0, 0, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+/* Left side — Logo + Name */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-left img {
+  height: 42px;
+  border-radius: 6px;
+}
+
+.nav-left h1 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
+  font-weight: 600;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-text h1 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.brand-text .slogan {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+
+
+/* Center — Search */
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Right side — User icon */
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Search toggle + animation */
+.search-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.search-toggle:hover {
+  transform: scale(1.1);
+}
+
+.search-input {
+  width: 0;
+  opacity: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  background: #150000;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  margin-left: 0.5rem;
+  transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+.search-container.active .search-input {
+  width: 220px;
+  opacity: 1;
+}
+
+
+
+
+
+/* User icon styling */
+.nav-btn.user-icon {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.nav-btn.user-icon:hover {
+  background: var(--accent-light);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+
+/* --- Upgraded Glowing Bubbles --- */
+#bubble-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229,9,20,0.6) 0%, rgba(229,9,20,0.1) 70%);
+  box-shadow: 0 0 15px rgba(229,9,20,0.8);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: pulseGlow 4s infinite ease-in-out alternate;
+}
+
+/* gentle pulse for glow effect */
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* --- Learn More Button Hover Only --- */
+.btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, text-shadow 0.3s ease;
+  z-index: 1; /* stay above the bubbles */
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 18px rgba(229,9,20,0.8);
+  background: #ff4a57; /* ETN red glow on hover */
+  text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+
+
+/* --- HEADER --- */
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+header h1 {
+  color: var(--accent);
+  font-size: 2.2rem;
+  text-shadow: 0 0 12px rgba(229,9,20,0.6);
+}
+
+/* --- SECTION --- */
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 10%;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 2rem;
+}
+
+.section:nth-child(even) {
+  flex-direction: row-reverse;
+  background: #0f0000;
+}
+
+.section img,
+.section video {
+  width: 420px;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(229,9,20,0.15);
+  object-fit: cover;
+}
+
+.section video {
+  max-height: 300px;
+}
+
+.section-content {
+  max-width: 520px;
+}
+
+.section-content h2 {
+  color: var(--accent);
+  font-size: 1.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.section-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-bottom: 0.5rem;
+}
+
+.section-content p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  background: var(--accent-light);
+  box-shadow: 0 0 12px rgba(229,9,20,0.5);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+footer a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+  <div class="sunday-banner">
+  ALWAYS CLOSED ON SUNDAY
+</div>
+
+
+<nav>
+  <div class="nav-left">
+  <img src="assets/etntattoo.png" alt="ETN Logo">
+  <div class="brand-text">
+    <h1>Exquisite Tatu Nation</h1>
+    <p class="slogan">We don’t just decorate skin — we tell stories.</p>
+  </div>
+</div>
+
+  <div class="nav-center">
+    <div class="search-container">
+      <button class="search-toggle" onclick="toggleSearch()">
+        <!-- Magnifying Glass SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="#ff4a57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <input type="text" id="searchBox" class="search-input" placeholder="Search ETN departments...">
+    </div>
+  </div>
+  <!-- Department Search Results Dropdown -->
+<div id="searchResults" style="
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #150000;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: none;
+  z-index: 999;
+"></div>
+
+  <div class="nav-right">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <button class="nav-btn user-icon" onclick="window.location.href='signup page/sign page.html'" title="Sign Up / Create Account">
+
+      <!-- Person SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+    <p style="font-size: 0.7rem; color: var(--muted); margin-top: 4px; text-align: center;">
+      Create an ETN account<br>to experience better assistance
+    </p>
+  </div>
+</div>
+
+</nav>
+
+
+
+
+<!-- 1️⃣ Artistry -->
+<section class="section">
+  <div class="section-content">
+    <h2>Artistry — Tattoo & Piercing</h2>
+    <h3>“Where the craft breathes. The artist’s chair is sacred”</h3>
+    <p>The creative and technical heart of ETN — where tattoos, piercings, and skin artistry come alive. Explore our artists, designs, and book your next session.</p>
+    <a href="Departments\1artistry department.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/studio.jpg" alt="Tattoo Artistry">
+</section>
+
+<!-- 2️⃣ Aftercare -->
+<section class="section">
+  <div class="section-content">
+    <h2>Aftercare & Client Wellness</h2>
+    <h3>“We don’t just ink — we heal.”</h3>
+    <p>Your journey doesn’t end after the session. We provide personalized aftercare guidance, healing support, and wellness check-ins to ensure your art lasts beautifully.</p>
+    <a href="Departments\2aftercare and client wellness.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/aftercare and client wellness.jpg" alt="Aftercare">
+</section>
+
+<!-- 🖤 About ETN -->
+<section class="section">
+  <div class="section-content">
+    <h2>🖤 About Exquisite Tatu Nation (ETN)</h2>
+    <p>At ETN Tattoo & Piercing, we don’t just decorate skin — we tell stories, spark identities, and celebrate the culture of bold expression. Born from the heart of Kenya and powered by global energy, ETN is a tribe of inkers, piercers, artists, rebels, and creators redefining what body art means.</p>
+    <p>Every drop of ink, every needle, every vibe in our studios is fueled by passion, creativity, and connection. We cater to the fearless, the stylish, and the seekers — those who see body art not just as decoration, but as declaration.</p>
+    <p>Whether it’s your first piercing or your next full-sleeve statement, every ETN session is a memory — every mark, a manifesto. We don’t just run a studio — we run a movement. A culture. A nation of expression.</p>
+  </div>
+  <img src="assets/etntattoo.png" alt="ETN Logo About">
+</section>
+
+<!-- 3️⃣ Education -->
+<section class="section">
+  <div class="section-content">
+    <h2>Education & Apprenticeship — Public Courses</h2>
+    <h3>“Passing down the craft.”</h3>
+    <p>We open doors to workshops and public tattoo education for aspiring artists. Learn from the masters and understand the sacred discipline behind the needle.</p>
+    <a href="Departments\3education and apprenticeship.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/apprentiship.jpg" alt="Tattoo Workshop">
+</section>
+
+<!-- 4️⃣ Products -->
+<section class="section">
+  <div class="section-content">
+    <h2>Product & Equipment Sales</h2>
+    <h3>“Quality gear. Global trust.”</h3>
+    <p>Discover professional-grade tattoo gear, piercing tools, and exclusive ETN merchandise. Our store delivers trusted equipment worldwide.</p>
+    <a href="Departments\4product and equipment.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/product and equipments.jpg" alt="Tattoo Equipment">
+</section>
+
+<div id="bubble-bg"></div>
+<!-- 5️⃣ Community -->
+<section class="section">
+  <div class="section-content">
+    <h2>Community & Membership</h2>
+    <h3>“Art that connects people.”</h3>
+    <p>Join the ETN family. Unlock membership tiers — Regular, VIP, VVIP, and Legacy — each with unique access, events, and rewards that celebrate artistry and loyalty.</p>
+    <a href="Departments\5community and membership.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/community.jpg" alt="ETN Community">
+</section>
+<!-- 🎯 Mission -->
+<section class="section">
+  <div class="section-content">
+    <h2>🎯 Our Mission</h2>
+    <p>To empower individuals through exceptional tattoo and piercing artistry, while providing safe, stylish, and inclusive spaces where expression is sacred and creativity is king.</p>
+    <p>We blend modern aesthetics with traditional African roots, elevating East African ink culture to the world stage — one masterpiece at a time.</p>
+  </div>
+  <video src="assets/etnspecialie_1.mp4" autoplay muted loop playsinline></video>
+</section>
+
+<!-- 7️⃣ Administration & Client Relations -->
+<section class="section">
+  <div class="section-content">
+    <h2>Administration & Client Relations</h2>
+    <h3>“Structure behind the art. Care behind every client.”</h3>
+    <p>
+      This is the operational spine of Exquisite Tatu Nation — where systems stay sharp,
+      clients stay heard, and the experience stays flawless from first inquiry to final follow-up.
+    </p>
+    <p>
+      From bookings, payments, records, and compliance to personalized client support,
+      feedback handling, and dispute resolution — this department ensures ETN runs smooth,
+      professional, and human at scale.
+    </p>
+    <p>
+      Art may be emotional, but execution is disciplined. This is where order protects creativity.
+    </p>
+    <a href="Departments\6Administration & Client Relations.html" class="btn">
+     C:\Users\👽BLACK✊BLEATLE👽\Desktop\sign.html\Departments\aftercare and client wellness.html
+      Learn More
+    </a>
+  </div>
+  <img src="assets/administartion.jpg" alt="Administration and Client Relations">
+</section>
+
+<!-- 6️⃣ Marketing -->
+<section class="section">
+  <div class="section-content">
+    <h2>Marketing & Content Creation</h2>
+    <h3>“The ink that lives online.”</h3>
+    <p>Every story deserves to be seen. Explore our visual campaigns, reels, and creative storytelling that define the ETN legacy across the digital world.</p>
+    <a href="Departments\7marketing and content creation.html" class="btn">Learn More</a>
+  </div>
+  <img src="assets/social media.jpg" alt="Content Creation">
+</section>
+
+<footer id="etn-footer" style="background:#fff;color:#0a0000;padding:60px 20px;font-family:'Arial',sans-serif;opacity:0;transform:translateY(50px);transition:all 0.8s ease-out;position:relative;overflow:hidden;">
+
+  <!-- ETN Glow Line -->
+  <div id="etn-glow-line" style="position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg, rgba(229,9,20,0) 0%, rgba(229,9,20,0.8) 50%, rgba(229,9,20,0) 100%);transform:translateX(-50%);transition:transform 0.5s ease-out;"></div>
+
+  <!-- Footer Shimmer -->
+  <div id="footer-shimmer" style="position:absolute;top:0;left:-150%;width:150%;height:100%;background:linear-gradient(120deg, rgba(255,0,0,0.05) 0%, rgba(255,0,0,0.2) 50%, rgba(255,0,0,0.05) 100%);transform:skewX(-20deg);pointer-events:none;"></div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;max-width:1400px;margin:0 auto;align-items:flex-start;gap:20px;">
+    
+    <!-- Left Columns -->
+    <div style="display:flex;flex:3;flex-wrap:wrap;gap:40px;">
+      
+      <!-- Help Column -->
+      <div style="min-width:220px;">
+        <h4 style="margin-bottom:10px;">Help</h4>
+        <ul style="list-style:none;padding:0;line-height:1.8;">
+          <li><a href="#" class="footer-link">Call or Email Us</a></li>
+          <li><a href="#" class="footer-link">FAQs</a></li>
+          <li><a href="#" class="footer-link">Product & Equipment Care</a></li>
+          <li><a href="#" class="footer-link">Studio Locations</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div style="min-width:220px;">
+        <h4 style="margin-bottom:10px;">ETN Services</h4>
+        <ul style="list-style:none;padding:0;line-height:1.8;">
+          <li><a href="#" class="footer-link">Tattoo & Piercing Appointments</a></li>
+          <li><a href="#" class="footer-link">Equipment & Merch Shop</a></li>
+          <li><a href="#" class="footer-link">Aftercare & Healing Guidance</a></li>
+          <li><a href="#" class="footer-link">Membership Programs</a></li>
+          <li><a href="#" class="footer-link">Artistry Courses & Training</a></li>
+        </ul>
+      </div>
+
+      <!-- About ETN Column -->
+      <div style="min-width:220px;">
+        <h4 style="margin-bottom:10px;">About Exquisite Tatu Nation</h4>
+        <ul style="list-style:none;padding:0;line-height:1.8;">
+          <li><a href="#" class="footer-link">Our Story & Purpose</a></li>
+          <li><a href="#" class="footer-link">The ETN Culture</a></li>
+          <li><a href="#" class="footer-link">Artists & Ambassadors</a></li>
+          <li><a href="#" class="footer-link">Community & Sponsorships</a></li>
+          <li><a href="#" class="footer-link">Sustainability & Ethics</a></li>
+          <li><a href="#" class="footer-link">Franchise Opportunities</a></li>
+        </ul>
+      </div>
+
+      <!-- Email Sign-up & Social -->
+      <div style="min-width:260px;">
+        <h4 style="margin-bottom:10px;">Email Sign-up</h4>
+        <p style="font-size:13px;line-height:1.6;">Join the ETN Tribe — get exclusive updates, early access to drops, and event invitations.</p>
+        <form>
+          <input type="email" placeholder="Enter your email" style="padding:8px;width:70%;border:1px solid #ccc;border-radius:4px;margin-top:5px;">
+          <button type="submit" style="padding:8px 12px;background:#e50914;border:none;color:#fff;border-radius:4px;margin-left:4px;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right ETN World Placeholder -->
+    <div style="flex:1;min-width:250px;text-align:center;position:relative;">
+      <img src="assets/video of the world.gif" alt="ETN World" id="etn-world" style="width:200px;border-radius:50%;border:2px solid #0a0000;box-shadow:0 0 15px rgba(229,9,20,0.3);transition:transform 0.4s ease-in-out;position:relative;z-index:1;">
+      
+      <!-- Globe Shimmer Overlay -->
+      <div id="globe-shimmer" style="position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg, rgba(255,0,0,0.1) 0%, rgba(255,0,0,0.4) 50%, rgba(255,0,0,0.1) 100%);border-radius:50%;pointer-events:none;z-index:2;transform:skewX(-20deg);"></div>
+      
+      <p style="font-size:12px;margin-top:10px;position:relative;z-index:1;">ETN World</p>
+    </div>
+  </div>
+
+  <!-- Bottom Legal -->
+  <div style="text-align:center;margin-top:50px;font-size:12px;color:#555;border-top:1px solid #ddd;padding-top:20px;">
+    <p>&copy; 2025 Exquisite Tatu Nation. All rights reserved. 
+      | <a href="#" class="footer-link">Privacy</a> 
+      | <a href="#" class="footer-link">Terms</a> 
+      | <a href="#" class="footer-link">Cookies</a>
+    </p>
+   
+  </div>
+</footer>
+
+<style>
+  /* Glow line scroll animation */
+  @keyframes glowFlow {
+    0% {background-position: 0%;}
+    100% {background-position: 100%;}
+  }
+  #etn-glow-line {
+    background-size: 200% auto;
+    animation: glowFlow 4s linear infinite;
+  }
+
+  /* Footer links hover */
+  .footer-link {
+    position: relative;
+    color: #0a0000;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: #e50914;
+    transition: width 0.3s ease;
+  }
+  .footer-link:hover { color: #e50914; }
+  .footer-link:hover::after { width: 100%; }
+
+  /* ETN globe pulse */
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(229,9,20,0.4); }
+    50% { box-shadow: 0 0 25px rgba(229,9,20,0.8); }
+    100% { box-shadow: 0 0 10px rgba(229,9,20,0.4); }
+  }
+  #etn-world { animation: pulseGlow 5s infinite ease-in-out; }
+
+  /* Shimmer animations */
+  @keyframes shimmer {
+    0% { left: -150%; }
+    100% { left: 150%; }
+  }
+  #footer-shimmer { animation: shimmer 2s ease-out forwards; }
+
+  @keyframes globeShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  #globe-shimmer { animation: globeShimmer 2s ease-out forwards; }
+</style>
+
+<script>
+  const footer = document.getElementById('etn-footer');
+  const glow = document.getElementById('etn-glow-line');
+  const footerShimmer = document.getElementById('footer-shimmer');
+  const globeShimmer = document.getElementById('globe-shimmer');
+
+  // Footer reveal + trigger shimmer
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        footer.style.opacity = '1';
+        footer.style.transform = 'translateY(0)';
+        footerShimmer.style.animationPlayState = 'running';
+        globeShimmer.style.animationPlayState = 'running';
+        observer.unobserve(footer);
+      }
+    });
+  }, {threshold: 0.1});
+  observer.observe(footer);
+
+  // Scroll-linked glow
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    glow.style.transform = `translateX(${(scrollTop % 100) - 50}%)`;
+  });
+</script>
+
+</body>
+
+<script>
+  function toggleSearch() {
+    const container = document.querySelector('.search-container');
+    container.classList.toggle('active');
+    const input = document.getElementById('searchBox');
+    if (container.classList.contains('active')) {
+      input.focus();
+    } else {
+      input.blur();
+    }
+  }
+</script>
+<script>
+  const departments = [
+    { name: "Artistry — Tattoo & Piercing", link: "department webpage/artistry dept.html" },
+    { name: "Aftercare & Client Wellness", link: "department webpage/aftercare and client wellness.html" },
+    { name: "Education & Apprenticeship — Public Courses", link: "department webpage/educationandapprentiship.html" },
+    { name: "Product & Equipment Sales", link: "department webpage/product and equipment.html" },
+    { name: "Community & Membership", link: "department webpage/community and membership.html" },
+    { name: "Marketing & Content Creation", link: "department webpage/marketing and content creation.html" }
+  ];
+
+  const searchBox = document.getElementById('searchBox');
+  const resultsDropdown = document.getElementById('searchResults');
+  let selectedIndex = -1;
+
+  function highlightMatch(text, query) {
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.replace(regex, '<span style="background:#e50914;color:#fff;">$1</span>');
+  }
+
+  function renderResults(query) {
+    resultsDropdown.innerHTML = '';
+    selectedIndex = -1;
+    if(!query) {
+      hideDropdown();
+      return;
+    }
+
+    const matches = departments.filter(dep => dep.name.toLowerCase().includes(query));
+    if(matches.length > 0){
+      matches.forEach((dep, idx) => {
+        const item = document.createElement('a');
+        item.href = dep.link;
+        item.innerHTML = highlightMatch(dep.name, query);
+        item.style.display = 'block';
+        item.style.padding = '8px 12px';
+        item.style.color = '#fff';
+        item.style.textDecoration = 'none';
+        item.dataset.index = idx;
+
+        item.addEventListener('mouseover', () => {
+          clearHighlight();
+          selectedIndex = idx;
+          item.style.background = '#e50914';
+          item.style.boxShadow = '0 0 12px rgba(229,9,20,0.5)';
+        });
+        item.addEventListener('mouseout', () => {
+          if(selectedIndex != idx) {
+            item.style.background = 'none';
+            item.style.boxShadow = 'none';
+          }
+        });
+
+        resultsDropdown.appendChild(item);
+      });
+      showDropdown();
+    } else {
+      const noResult = document.createElement('div');
+      noResult.textContent = 'No departments found.';
+      noResult.style.padding = '8px 12px';
+      noResult.style.color = '#bbb';
+      resultsDropdown.appendChild(noResult);
+      showDropdown();
+    }
+  }
+
+  function clearHighlight() {
+    Array.from(resultsDropdown.children).forEach((child) => {
+      child.style.background = 'none';
+      child.style.boxShadow = 'none';
+    });
+  }
+
+  function showDropdown() {
+    resultsDropdown.style.display = 'block';
+    setTimeout(() => { // allow transition
+      resultsDropdown.style.opacity = '1';
+      resultsDropdown.style.transform = 'translateY(0)';
+      resultsDropdown.style.boxShadow = '0 0 25px rgba(229,9,20,0.6)';
+    }, 10);
+  }
+
+  function hideDropdown() {
+    resultsDropdown.style.opacity = '0';
+    resultsDropdown.style.transform = 'translateY(-10px)';
+    resultsDropdown.style.boxShadow = '0 0 15px rgba(229,9,20,0.3)';
+    setTimeout(() => resultsDropdown.style.display = 'none', 350);
+  }
+
+  searchBox.addEventListener('input', () => {
+    renderResults(searchBox.value.trim().toLowerCase());
+  });
+
+  searchBox.addEventListener('keydown', (e) => {
+    const items = Array.from(resultsDropdown.children);
+    if(items.length === 0) return;
+
+    if(e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % items.length;
+      clearHighlight();
+      items[selectedIndex].style.background = '#e50914';
+      items[selectedIndex].style.boxShadow = '0 0 12px rgba(229,9,20,0.5)';
+      items[selectedIndex].scrollIntoView({ block: 'nearest' });
+    } else if(e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+      clearHighlight();
+      items[selectedIndex].style.background = '#e50914';
+      items[selectedIndex].style.boxShadow = '0 0 12px rgba(229,9,20,0.5)';
+      items[selectedIndex].scrollIntoView({ block: 'nearest' });
+    } else if(e.key === 'Enter') {
+      e.preventDefault();
+      if(selectedIndex >= 0) {
+        window.location.href = items[selectedIndex].href;
+      }
+    } else if(e.key === 'Escape') {
+      hideDropdown();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if(!searchBox.contains(e.target) && !resultsDropdown.contains(e.target)) {
+      hideDropdown();
+    }
+  });
+
+  document.querySelector('.search-container').appendChild(resultsDropdown);
+</script>
+
+<script>
+// --- Ultra Slick Bubble Logic ---
+const bubbleBg = document.getElementById('bubble-bg');
+const bubbleCount = 12; // more bubbles for a richer effect
+const bubbles = [];
+
+for(let i=0; i<bubbleCount; i++){
+  const bubble = document.createElement('div');
+  bubble.classList.add('bubble');
+  const size = 15 + Math.random()*30;
+  bubble.style.width = bubble.style.height = size + 'px';
+  bubble.style.left = Math.random() * window.innerWidth + 'px';
+  bubble.style.top = Math.random() * window.innerHeight + 'px';
+  bubbleBg.appendChild(bubble);
+
+  bubbles.push({
+    el: bubble,
+    x: parseFloat(bubble.style.left),
+    y: parseFloat(bubble.style.top),
+    vx: (Math.random()*0.6+0.2) * (Math.random()<0.5?-1:1),
+    vy: (Math.random()*0.6+0.2) * (Math.random()<0.5?-1:1),
+    trail: []
+  });
+}
+
+// Trail canvas overlay
+const canvas = document.createElement('canvas');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+canvas.style.position = 'fixed';
+canvas.style.top = '0';
+canvas.style.left = '0';
+canvas.style.pointerEvents = 'none';
+canvas.style.zIndex = '0';
+bubbleBg.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+function animateBubbles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  bubbles.forEach(b => {
+    // Move bubble
+    b.x += b.vx;
+    b.y += b.vy;
+
+    // Bounce on edges
+    if(b.x < 0 || b.x > window.innerWidth) b.vx *= -1;
+    if(b.y < 0 || b.y > window.innerHeight) b.vy *= -1;
+
+    b.el.style.left = b.x + 'px';
+    b.el.style.top = b.y + 'px';
+
+    // Update trail
+    b.trail.push({x: b.x + b.el.offsetWidth/2, y: b.y + b.el.offsetHeight/2, alpha: 0.5});
+    if(b.trail.length > 15) b.trail.shift();
+
+    // Draw trail
+    for(let i=0; i<b.trail.length; i++){
+      ctx.beginPath();
+      ctx.arc(b.trail[i].x, b.trail[i].y, b.el.offsetWidth/2 * (i/b.trail.length), 0, 2*Math.PI);
+      ctx.fillStyle = `rgba(229,9,20,${b.trail[i].alpha * (1 - i/b.trail.length)})`;
+      ctx.fill();
+    }
+  });
+
+  requestAnimationFrame(animateBubbles);
+}
+
+animateBubbles();
+
+// Adjust canvas on resize
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</html>
